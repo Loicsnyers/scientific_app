@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Scientific Club – BMI & BMR{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:   #16a34a;
+      --green-l: #dcfce7;
+      --blue:    #1d4ed8;
+      --surface: #f9fafb;
+      --card:    #ffffff;
+      --border:  #e5e7eb;
+      --text:    #111827;
+      --muted:   #6b7280;
+      --radius:  12px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--surface);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      color: var(--green);
+      text-decoration: none;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .nav-brand span { font-size: 1.4rem; }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; }
+    nav ul a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: .9rem;
+      padding: .4rem .75rem;
+      border-radius: 8px;
+      transition: background .15s, color .15s;
+    }
+    nav ul a:hover { background: var(--green-l); color: var(--green); }
+
+    /* ── MAIN ── */
+    main { max-width: 760px; margin: 0 auto; padding: 3rem 1.5rem; }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    }
+    .card-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.75rem;
+      margin-bottom: .4rem;
+    }
+    .card-subtitle { color: var(--muted); font-size: .92rem; margin-bottom: 2rem; }
+
+    /* ── FORM ── */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .form-group label { font-weight: 500; font-size: .88rem; }
+    .form-input, .form-select {
+      padding: .65rem .9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: .95rem;
+      background: var(--surface);
+      transition: border-color .15s, box-shadow .15s;
+      width: 100%;
+    }
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(22,163,74,.12);
+    }
+
+    /* ── BUTTON ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .75rem 1.75rem;
+      border: none; border-radius: 8px;
+      font-family: inherit; font-weight: 600; font-size: .95rem;
+      cursor: pointer; text-decoration: none;
+      transition: transform .1s, opacity .15s;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-primary:hover { opacity: .88; }
+    .btn-outline { background: transparent; color: var(--green); border: 1.5px solid var(--green); }
+    .btn-outline:hover { background: var(--green-l); }
+    .btn-row { display: flex; gap: 1rem; margin-top: 1.75rem; flex-wrap: wrap; }
+
+    /* ── ERRORS ── */
+    .errorlist { list-style: none; color: #dc2626; font-size: .82rem; margin-top: .25rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; color: var(--muted); font-size: .82rem;
+      padding: 2.5rem 1rem;
+      border-top: 1px solid var(--border); margin-top: 3rem;
+    }
+
+    @media (max-width: 520px) {
+      .form-grid { grid-template-columns: 1fr; }
+      nav ul { gap: .75rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'index' %}" class="nav-brand"><span>🔬</span> Scientific Club</a>
+    <ul>
+      <li><a href="{% url 'index' %}">Calculator</a></li>
+      <li><a href="{% url 'geschiedenis' %}">Geschiedenis</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    &copy; 2025 My Scientific Club &nbsp;·&nbsp; Django + SQLite &nbsp;·&nbsp;
+    Formule: Harris-Benedict (BMI & BMR)
+  </footer>
+</body>
+</html>

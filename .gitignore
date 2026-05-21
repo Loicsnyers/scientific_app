@@ -1,0 +1,16 @@
+# Virtual environment
+venv/
+myworld/
+.venv/
+
+# Django
+*.pyc
+__pycache__/
+db.sqlite3
+
+# PyCharm
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

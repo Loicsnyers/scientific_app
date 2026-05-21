@@ -1,0 +1,87 @@
+{% extends "scientific_app/base.html" %}
+
+{% block title %}Resultaat – Scientific Club{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h1 class="card-title">Uw resultaten</h1>
+  <p class="card-subtitle">
+    Berekend op {{ b.aangemaakt_op|date:"d/m/Y" }} om {{ b.aangemaakt_op|time:"H:i" }}
+  </p>
+
+  <!-- Inputs samenvatting -->
+  <div style="background:#f9fafb; border:1px solid #e5e7eb; border-radius:10px;
+              padding:1.25rem 1.5rem; margin-bottom:2rem; font-size:.9rem;">
+    <strong>Ingevoerde gegevens:</strong>
+    {{ b.gewicht_kg }} kg &nbsp;|&nbsp;
+    {{ b.lengte_cm }} cm &nbsp;|&nbsp;
+    {{ b.leeftijd }} jaar &nbsp;|&nbsp;
+    {{ b.get_geslacht_display }} &nbsp;|&nbsp;
+    {{ b.get_activiteitsniveau_display }}
+  </div>
+
+  <!-- Output kaarten (grid) -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem;">
+
+    <!-- Output 1: BMI Waarde -->
+    <div style="border:2px solid {{ bmi_kleur }}; border-radius:12px; padding:1.5rem; text-align:center;">
+      <div style="font-size:.8rem; font-weight:600; color:#6b7280; text-transform:uppercase;
+                  letter-spacing:.05em; margin-bottom:.5rem;">BMI Waarde</div>
+      <div style="font-family:'DM Serif Display',serif; font-size:3rem;
+                  color:{{ bmi_kleur }}; line-height:1;">{{ b.bmi }}</div>
+      <div style="font-size:.85rem; color:#6b7280; margin-top:.4rem;">kg/m²</div>
+    </div>
+
+    <!-- Output 2: BMI Categorie -->
+    <div style="background:{{ bmi_kleur }}; border-radius:12px; padding:1.5rem;
+                text-align:center; color:#fff;">
+      <div style="font-size:.8rem; font-weight:600; opacity:.8; text-transform:uppercase;
+                  letter-spacing:.05em; margin-bottom:.5rem;">Categorie</div>
+      <div style="font-family:'DM Serif Display',serif; font-size:1.6rem; line-height:1.3;">
+        {{ b.bmi_categorie }}
+      </div>
+      <div style="font-size:.82rem; opacity:.8; margin-top:.4rem;">WHO classificatie</div>
+    </div>
+
+    <!-- Output 3: BMR -->
+    <div style="border:1px solid #e5e7eb; border-radius:12px; padding:1.5rem; text-align:center;">
+      <div style="font-size:.8rem; font-weight:600; color:#6b7280; text-transform:uppercase;
+                  letter-spacing:.05em; margin-bottom:.5rem;">Basaalmetabolisme (BMR)</div>
+      <div style="font-family:'DM Serif Display',serif; font-size:2.5rem;
+                  color:#1d4ed8; line-height:1;">{{ b.bmr }}</div>
+      <div style="font-size:.85rem; color:#6b7280; margin-top:.4rem;">kcal / dag (in rust)</div>
+    </div>
+
+    <!-- Output 4: Dagelijkse caloriebehoefte -->
+    <div style="border:1px solid #e5e7eb; border-radius:12px; padding:1.5rem; text-align:center;
+                background:#f0fdf4;">
+      <div style="font-size:.8rem; font-weight:600; color:#6b7280; text-transform:uppercase;
+                  letter-spacing:.05em; margin-bottom:.5rem;">Dagelijkse behoefte (TDEE)</div>
+      <div style="font-family:'DM Serif Display',serif; font-size:2.5rem;
+                  color:#16a34a; line-height:1;">{{ b.dagelijkse_calorieen }}</div>
+      <div style="font-size:.85rem; color:#6b7280; margin-top:.4rem;">kcal / dag</div>
+    </div>
+  </div>
+
+  <!-- BMI schaal -->
+  <div style="margin-top:2rem;">
+    <p style="font-size:.85rem; font-weight:600; margin-bottom:.5rem;">BMI Referentieschaal</p>
+    <div style="display:flex; border-radius:8px; overflow:hidden; height:32px; font-size:.78rem;
+                font-weight:600; color:#fff;">
+      <div style="background:#3b82f6; flex:1; display:flex;align-items:center;
+                  justify-content:center;">&lt; 18.5<br>Onder</div>
+      <div style="background:#22c55e; flex:1.3; display:flex;align-items:center;
+                  justify-content:center;">18.5 – 24.9<br>Normaal</div>
+      <div style="background:#f59e0b; flex:1; display:flex;align-items:center;
+                  justify-content:center;">25 – 29.9<br>Over</div>
+      <div style="background:#ef4444; flex:1; display:flex;align-items:center;
+                  justify-content:center;">&ge; 30<br>Obesitas</div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <a href="{% url 'index' %}" class="btn btn-primary">🔁 Nieuwe berekening</a>
+    <a href="{% url 'geschiedenis' %}" class="btn btn-outline">📋 Geschiedenis</a>
+  </div>
+</div>
+{% endblock %}

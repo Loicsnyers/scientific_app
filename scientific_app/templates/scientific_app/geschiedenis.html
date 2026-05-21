@@ -1,0 +1,62 @@
+{% extends "scientific_app/base.html" %}
+
+{% block title %}Geschiedenis – Scientific Club{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h1 class="card-title">Geschiedenis</h1>
+  <p class="card-subtitle">Alle berekeningen opgeslagen in de SQLite-database.</p>
+
+  {% if berekeningen %}
+  <div style="overflow-x:auto;">
+    <table style="width:100%; border-collapse:collapse; font-size:.88rem;">
+      <thead>
+        <tr style="background:#f3f4f6; border-bottom:2px solid #e5e7eb;">
+          <th style="padding:.75rem .9rem; text-align:left;">#</th>
+          <th style="padding:.75rem .9rem; text-align:left;">Datum</th>
+          <th style="padding:.75rem .9rem; text-align:right;">Gewicht</th>
+          <th style="padding:.75rem .9rem; text-align:right;">Lengte</th>
+          <th style="padding:.75rem .9rem; text-align:right;">Leeftijd</th>
+          <th style="padding:.75rem .9rem; text-align:left;">Geslacht</th>
+          <th style="padding:.75rem .9rem; text-align:right;">BMI</th>
+          <th style="padding:.75rem .9rem; text-align:left;">Categorie</th>
+          <th style="padding:.75rem .9rem; text-align:right;">TDEE (kcal)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in berekeningen %}
+        <tr style="border-bottom:1px solid #f3f4f6;
+                   {% cycle '' 'background:#fafafa;' %}">
+          <td style="padding:.65rem .9rem; color:#9ca3af;">{{ b.pk }}</td>
+          <td style="padding:.65rem .9rem;">{{ b.aangemaakt_op|date:"d/m/Y H:i" }}</td>
+          <td style="padding:.65rem .9rem; text-align:right;">{{ b.gewicht_kg }} kg</td>
+          <td style="padding:.65rem .9rem; text-align:right;">{{ b.lengte_cm }} cm</td>
+          <td style="padding:.65rem .9rem; text-align:right;">{{ b.leeftijd }} j</td>
+          <td style="padding:.65rem .9rem;">{{ b.get_geslacht_display }}</td>
+          <td style="padding:.65rem .9rem; text-align:right; font-weight:600;">{{ b.bmi }}</td>
+          <td style="padding:.65rem .9rem;">
+            <span style="padding:.2rem .6rem; border-radius:20px; font-size:.78rem; font-weight:600;
+              {% if b.bmi_categorie == 'Normaal gewicht' %}background:#dcfce7;color:#16a34a;
+              {% elif b.bmi_categorie == 'Overgewicht' %}background:#fef3c7;color:#d97706;
+              {% elif b.bmi_categorie == 'Obesitas' %}background:#fee2e2;color:#dc2626;
+              {% else %}background:#dbeafe;color:#1d4ed8;{% endif %}">
+              {{ b.bmi_categorie }}
+            </span>
+          </td>
+          <td style="padding:.65rem .9rem; text-align:right;">{{ b.dagelijkse_calorieen }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p style="color:#6b7280; padding:2rem 0; text-align:center;">
+    Nog geen berekeningen. <a href="{% url 'index' %}" style="color:#16a34a;">Start hier.</a>
+  </p>
+  {% endif %}
+
+  <div class="btn-row">
+    <a href="{% url 'index' %}" class="btn btn-primary">➕ Nieuwe berekening</a>
+  </div>
+</div>
+{% endblock %}
